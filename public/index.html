@@ -8,11 +8,43 @@
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="torso"><path d="M16 3Q24 10 32 3L36 5V42H12V5Z"/></clipPath></svg>
 <header class="band"><div class="in"><div class="top"><a class="mark" href="#scores">Called It</a>
-<nav aria-label="Main"><a href="#scores">Scores</a><a href="#picks">My picks</a><a href="#daily">Daily team</a><a href="#friends">Friends</a></nav></div>
+<nav aria-label="Main"><a href="#scores">Scores</a><a href="#picks">My picks</a><a href="#daily">Daily team</a><a href="#friends">Friends</a></nav><button type="button" class="abtn" popovertarget="aboutapp" aria-label="About Called It" title="About Called It"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/></svg></button></div>
 <div id="hero"><h1>Live scores</h1></div></div></header>
 <main id="main"><p class="quiet">Loading scores…</p></main>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Called It needs JavaScript to show live scores.</noscript>
 <script src="app.js" type="module"></script>
+<!-- About page. Opens without any script, through the popover attribute. -->
+<style>
+.abtn{all:unset;pointer-events:auto;box-sizing:border-box;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;color:inherit;flex:none}.abtn svg{display:block}
+.alink{all:unset;box-sizing:border-box;display:inline-block;cursor:pointer;margin-left:12px;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.abtn:focus-visible,.alink:focus-visible,#aboutapp button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+html:has(#aboutapp:popover-open){overflow:hidden}
+#aboutapp{--ab:var(--card);--ai:var(--ink);--am:var(--soft);--al:var(--line);--cov:#1539c4;--coi:#fff;--num:#ffd21f;--nui:#0c1b45;--hf:SofiaX,Sofia,sans-serif;--hw:900;--hs:clamp(46px,13vw,68px);box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(640px,100%);max-width:none;height:100dvh;max-height:none;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ab);color:var(--ai);text-align:left;text-shadow:none;line-height:1.55;font-size:17px;z-index:99}
+#aboutapp::backdrop{background:#000a}
+#aboutapp *{box-sizing:border-box}
+#aboutapp .x{all:unset;border:1px solid var(--al);box-sizing:border-box;position:sticky;top:max(12px,env(safe-area-inset-top));z-index:2;float:right;margin:12px 14px -56px 0;width:44px;height:44px;border-radius:50%;background:var(--ab);color:var(--ai);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px #0003}
+#aboutapp .cover{background:var(--cov);color:var(--coi);padding:max(72px,calc(env(safe-area-inset-top) + 60px)) 24px 30px}
+#aboutapp .cover h2{margin:0;padding-right:20px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:var(--hs);line-height:1;letter-spacing:-.02em;text-align:left;text-wrap:balance}
+#aboutapp .cover p{margin:16px 0 0;max-width:34ch;color:inherit;font-size:20px;line-height:1.4;font-weight:500}
+#aboutapp .txt{padding:8px 24px 44px}
+#aboutapp h3{margin:28px 0 6px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:26px;line-height:1.15;letter-spacing:-.01em}
+#aboutapp .txt p{margin:0;max-width:60ch;color:inherit;font-size:17px;line-height:1.55}
+#aboutapp ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+#aboutapp li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:0 14px;margin:0;padding:14px 0;border-top:1px solid var(--al);max-width:none}#aboutapp li:first-child{border-top:0}
+#aboutapp li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--num);color:var(--nui);font-weight:700;font-size:17px;line-height:1}
+#aboutapp li strong{font-weight:650;font-size:18px}#aboutapp li span{grid-column:2;color:var(--am);display:block}#aboutapp li b{color:var(--ai);font-weight:600}
+#aboutapp .txt .small{margin-top:10px;color:var(--am);font-size:16px}#aboutapp .small b{color:var(--ai)}#aboutapp .txt .sig{margin-top:30px;padding-top:18px;border-top:1px solid var(--al);color:var(--am)}#aboutapp .sig b{color:var(--ai)}
+@media(min-width:700px){#aboutapp{height:fit-content;max-height:88vh;border-radius:22px}}
+@media(prefers-reduced-motion:no-preference){#aboutapp:popover-open{animation:abin .28s cubic-bezier(.2,.8,.2,1)}@keyframes abin{from{opacity:0;transform:translateY(18px)}}}
+.top .abtn{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;background:#0c1b45;color:#fff;z-index:2}.band .in{position:relative}
+</style>
+<div id="aboutapp" popover role="dialog" aria-labelledby="aboutapp-t"><button type="button" class="x" popovertarget="aboutapp" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="cover"><h2 id="aboutapp-t">Called It</h2><p>Live cricket and football scores, with a prediction game for you and your friends.</p></div>
+<div class="txt"><h3>Why we built it</h3><p>Watching a match is more fun when something is riding on it, even if it’s only pride. We wanted one place to follow the scores, make our picks and see who really knows the game.</p>
+<h3>The problem it solves</h3><p>Scores are in one app, predictions are in a group chat, and nobody remembers who said what. Called It keeps them together: your pick is locked when the match starts, and the points are counted for you.</p>
+<h3>How to use it</h3><ol><li><strong>Follow the scores</strong><span><b>Scores</b> shows what is being played now and what comes next.</span></li><li><strong>Make your pick</strong><span>Choose an upcoming match and say who wins. Add the exact score for extra points.</span></li><li><strong>Play with friends</strong><span>In <b>Friends</b>, choose a nickname, then start a group or join one with an invite code. No email or password needed.</span></li><li><strong>Guess the daily team</strong><span><b>Daily team</b> gives you up to five clues. The fewer you use, the more points you get.</span></li></ol>
+<h3>Good to know</h3><p class="small">A correct result earns 3 points, and the exact score or margin 5 more. Save your recovery code: it’s the only way to get your points back on another device.</p>
+<p class="sig">Created by <b>Pranay Ninawe</b></p></div></div>
 </body></html>
