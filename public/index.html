@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Called It: live scores and predictions</title>
+<meta name="description" content="Live cricket and football scores, with a prediction game for friends.">
+<meta name="theme-color" content="#e6ebed" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#10171b" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><a class="mark" href="#scores">Called It</a>
+<nav aria-label="Main"><a href="#scores">Scores</a><a href="#picks">My picks</a><a href="#daily">Daily team</a><a href="#friends">Friends</a></nav></header>
+<main id="main"><p class="quiet">Loading scores…</p></main>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Called It needs JavaScript to show live scores.</noscript>
+<script src="app.js" type="module"></script>
+</body></html>

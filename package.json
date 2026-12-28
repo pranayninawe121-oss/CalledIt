@@ -1,0 +1,9 @@
+{
+  "name": "called-it",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node src/server.js", "test": "node --test --test-concurrency=1 test/*.test.js" },
+  "dependencies": { "express": "^4.21.0", "pg": "^8.13.0" }
+}
