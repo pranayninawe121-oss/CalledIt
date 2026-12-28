@@ -4,6 +4,7 @@ databases:
   - name: called-it-db
     plan: free
     region: frankfurt
+    ipAllowList: [] # only services inside Render can connect
 services:
   - type: web
     name: called-it
